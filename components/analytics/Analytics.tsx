@@ -8,7 +8,15 @@ type Consent = "accepted" | "declined" | null;
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID;
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+const GOOGLE_ADS_WHATSAPP_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL;
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+
+const WHATSAPP_LINK = /wa\.me|api\.whatsapp\.com|whatsapp\.com\/send|wa\.link/i;
+
+type TrackingWindow = Window & {
+  gtag?: (...args: unknown[]) => void;
+  fbq?: (...args: unknown[]) => void;
+};
 
 export default function Analytics() {
   const [consent, setConsent] = useState<Consent>(null);
@@ -20,7 +28,35 @@ export default function Analytics() {
       setConsent((e as CustomEvent<Consent>).detail);
     };
     window.addEventListener("lgpd-consent-change", handler);
-    return () => window.removeEventListener("lgpd-consent-change", handler);
+
+    // Conversões das campanhas: clique no WhatsApp e no telefone
+    const onClick = (e: MouseEvent) => {
+      if (localStorage.getItem("lgpd-consent") !== "accepted") return;
+      const link = (e.target as HTMLElement | null)?.closest?.("a") as HTMLAnchorElement | null;
+      if (!link) return;
+      const href = link.href || "";
+      const w = window as TrackingWindow;
+
+      if (WHATSAPP_LINK.test(href)) {
+        if (GOOGLE_ADS_WHATSAPP_LABEL) {
+          w.gtag?.("event", "conversion", {
+            send_to: GOOGLE_ADS_WHATSAPP_LABEL,
+            value: 1.0,
+            currency: "BRL",
+          });
+        }
+        w.fbq?.("track", "Contact", { content_name: "WhatsApp" });
+      } else if (href.startsWith("tel:")) {
+        w.gtag?.("event", "clique_telefone");
+        w.fbq?.("track", "Contact", { content_name: "Telefone" });
+      }
+    };
+    document.addEventListener("click", onClick, true);
+
+    return () => {
+      window.removeEventListener("lgpd-consent-change", handler);
+      document.removeEventListener("click", onClick, true);
+    };
   }, []);
 
   if (consent !== "accepted") return null;
@@ -57,6 +93,7 @@ export default function Analytics() {
           <Script id="gtag-init" strategy="afterInteractive">{`
             window.dataLayer=window.dataLayer||[];
             function gtag(){dataLayer.push(arguments);}
+            window.gtag=gtag;
             gtag('js',new Date());
             ${GA4_ID ? `gtag('config','${GA4_ID}');` : ""}
             ${GOOGLE_ADS_ID ? `gtag('config','${GOOGLE_ADS_ID}');` : ""}
