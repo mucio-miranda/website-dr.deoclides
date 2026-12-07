@@ -36,7 +36,7 @@ export const faqItems = [
   {
     question: "Onde são feitas as consultas e cirurgias?",
     answer:
-      "Consultas em Recife, na Esmere (RioMar Trade Center, Av. República do Líbano, 251, 12º andar) e na Clínica Neuron. As cirurgias são realizadas no Hospital Memorial São José e no Hospital Esperança.",
+      "Consultas em Recife, na Esmere (RioMar Trade Center, Av. República do Líbano, 251, Pina, Torre 4, sala 2202) e na Clínica Neuron (Rua das Fronteiras, 127, 8º andar, Boa Vista). As cirurgias são realizadas no Hospital Memorial São José e no Hospital Esperança.",
   },
 ];
 
