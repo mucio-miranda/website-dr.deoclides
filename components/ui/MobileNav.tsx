@@ -8,6 +8,8 @@ const navLinks = [
   { href: "/", label: "Início" },
   // { href: "/sobre", label: "Sobre" }, // rota desativada — ver next.config.ts
   { href: "/#especialidades", label: "Especialidades" },
+  { href: "/#convenios", label: "Convênios" },
+  { href: "/#videos", label: "Vídeos" },
   { href: "/academico", label: "Acadêmico" },
   { href: "/blog", label: "Blog" },
   // { href: "/contato", label: "Contato" }, // rota ainda não construída
@@ -17,7 +19,7 @@ export function MobileNav() {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <button className="text-ink lg:hidden" aria-label="Abrir menu">
+        <button className="text-ink xl:hidden" aria-label="Abrir menu">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"

@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { INSTAGRAM_URL, WHATSAPP_URL } from "@/lib/constants";
+import { INSTAGRAM_URL, WHATSAPP_URL, YOUTUBE_URL } from "@/lib/constants";
 
 const navLinks = [
   // { href: "/sobre", label: "Sobre" }, // rota desativada — ver next.config.ts
   { href: "/#especialidades", label: "Especialidades" },
+  { href: "/#convenios", label: "Convênios" },
+  { href: "/#videos", label: "Vídeos" },
   { href: "/academico", label: "Acadêmico" },
   { href: "/blog", label: "Blog" },
   // { href: "/contato", label: "Contato" }, // rota ainda não construída
@@ -21,6 +23,10 @@ export default function Footer() {
             </span>
             <p className="text-ivory/60 mt-2 font-sans text-sm">
               Neurocirurgião · Especialista em Coluna
+            </p>
+            <p className="text-ivory/50 mt-4 font-sans text-sm leading-relaxed">
+              Consultas em Recife: Esmere (RioMar Trade Center) e Clínica
+              Neuron. Atendimento particular e por 13 planos de saúde.
             </p>
           </div>
 
@@ -50,6 +56,14 @@ export default function Footer() {
               className="text-ivory/70 hover:text-ivory font-sans text-sm transition-colors"
             >
               Instagram
+            </a>
+            <a
+              href={YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ivory/70 hover:text-ivory font-sans text-sm transition-colors"
+            >
+              YouTube
             </a>
           </nav>
 
