@@ -6,6 +6,7 @@ import Hero from "@/components/sections/Hero";
 import Locations from "@/components/sections/Locations";
 import Specialties from "@/components/sections/Specialties";
 import Testimonials from "@/components/sections/Testimonials";
+import Videos from "@/components/sections/Videos";
 
 export default function Home() {
   return (
@@ -15,8 +16,9 @@ export default function Home() {
       <Specialties />
       <Approach />
       <Convenios />
-      <Faq />
+      <Videos />
       <Testimonials />
+      <Faq />
       <Locations />
     </main>
   );

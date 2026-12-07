@@ -1,3 +1,4 @@
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Analytics from "@/components/analytics/Analytics";
@@ -21,6 +22,7 @@ export default function SiteLayout({
       <Header />
       {children}
       <Footer />
+      <FloatingWhatsApp />
       <ConsentBanner />
     </>
   );
