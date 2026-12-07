@@ -54,7 +54,7 @@ export default function Hero() {
                 alt=""
                 width={24}
                 height={24}
-                className="size-6 brightness-0"
+                className="size-6"
               />
               Agendar consulta
             </a>
