@@ -35,7 +35,7 @@ export default function Header() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-6 xl:gap-8 lg:flex">
+          <nav className="hidden items-center gap-7 xl:flex">
             {navLinks.map(({ href, label }) => (
               <Link
                 key={href}
