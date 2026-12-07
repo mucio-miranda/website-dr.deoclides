@@ -9,6 +9,8 @@ const navLinks = [
   { href: "/", label: "Início" },
   // { href: "/sobre", label: "Sobre" }, // rota desativada — ver next.config.ts
   { href: "/#especialidades", label: "Especialidades" },
+  { href: "/#convenios", label: "Convênios" },
+  { href: "/#videos", label: "Vídeos" },
   { href: "/academico", label: "Acadêmico" },
   { href: "/blog", label: "Blog" },
   // { href: "/contato", label: "Contato" }, // rota ainda não construída
@@ -33,7 +35,7 @@ export default function Header() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex">
+          <nav className="hidden items-center gap-6 xl:gap-8 lg:flex">
             {navLinks.map(({ href, label }) => (
               <Link
                 key={href}
