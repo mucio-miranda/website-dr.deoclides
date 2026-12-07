@@ -5,7 +5,7 @@ import { postSlugsQuery } from "@/lib/sanity/queries";
 import type { PostSlugsQueryResult } from "@/sanity.types";
 
 const BASE_URL = "https://drdeoclides.com.br";
-const LAST_MODIFIED = "2026-06-19";
+const LAST_MODIFIED = "2026-12-07";
 
 async function getPostEntries() {
   "use cache";
@@ -52,12 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.7,
     },
-    {
-      url: `${BASE_URL}/contato`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+    // "/contato" fica fora: hoje é redirect para "/" (ver next.config.ts).
     ...postEntries,
   ];
 }
