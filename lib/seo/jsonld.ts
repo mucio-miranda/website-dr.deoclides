@@ -86,7 +86,7 @@ export function medicalBusinessJsonLd() {
     ],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Av. República do Líbano, 251, 12º andar",
+      streetAddress: "Av. República do Líbano, 251, Pina, Torre 4, sala 2202",
       addressLocality: "Recife",
       addressRegion: "PE",
       addressCountry: "BR",
