@@ -239,6 +239,8 @@ Revalidação: webhook do Sanity → `app/api/revalidate/route.ts` → `revalida
 
 Banner de consentimento que **gateia** GA4, Meta Pixel e Google Ads — scripts só disparam após opt-in. IDs de tracking vêm da Kommu (entram na reta final, não bloqueiam o desenvolvimento).
 
+O banner leva à política de privacidade e cookies em `app/(site)/privacidade/page.tsx` (rota `/privacidade`, noindex). O clique no WhatsApp dispara a conversão do Google Ads e o evento `Contact` do Meta, só com consentimento.
+
 ---
 
 ## 11. Formulário de contato
