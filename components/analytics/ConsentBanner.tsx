@@ -11,18 +11,10 @@ export default function ConsentBanner() {
     }
   }, []);
 
-  function accept() {
-    localStorage.setItem("lgpd-consent", "accepted");
+  function choose(value: "accepted" | "declined") {
+    localStorage.setItem("lgpd-consent", value);
     window.dispatchEvent(
-      new CustomEvent("lgpd-consent-change", { detail: "accepted" }),
-    );
-    setVisible(false);
-  }
-
-  function decline() {
-    localStorage.setItem("lgpd-consent", "declined");
-    window.dispatchEvent(
-      new CustomEvent("lgpd-consent-change", { detail: "declined" }),
+      new CustomEvent("lgpd-consent-change", { detail: value }),
     );
     setVisible(false);
   }
@@ -30,29 +22,45 @@ export default function ConsentBanner() {
   if (!visible) return null;
 
   return (
-    <div className="bg-navy border-line fixed bottom-0 left-0 right-0 z-50 border-t px-6 py-4 md:py-5">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <p className="text-ivory/80 font-sans text-sm max-w-prose">
-          Usamos cookies e tecnologias de rastreamento para análise de
-          desempenho e publicidade personalizada. Ao aceitar, você concorda com
-          nosso{" "}
-          <a href="/privacidade" className="underline hover:text-ivory transition-colors">
-            uso de cookies
-          </a>
-          .
-        </p>
-        <div className="flex shrink-0 gap-3">
+    <div
+      role="dialog"
+      aria-live="polite"
+      aria-label="Aviso de cookies"
+      className="bg-navy fixed bottom-0 left-0 right-0 z-50 border-t border-gold/40 px-5 py-5 shadow-[0_-8px_24px_rgba(0,0,0,0.25)] md:px-6"
+    >
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
+        <div className="max-w-prose">
+          <p className="text-ivory font-sans text-base font-medium">
+            Este site usa cookies
+          </p>
+          <p className="text-ivory/80 mt-1 font-sans text-sm leading-relaxed">
+            Eles ajudam a medir as visitas e a mostrar informações sobre
+            tratamentos da coluna para quem já conhece o trabalho do Dr.
+            Deoclides. Você pode aceitar ou recusar. Saiba mais na{" "}
+            <a
+              href="/privacidade"
+              className="text-ivory underline underline-offset-2 hover:text-gold-soft transition-colors"
+            >
+              política de privacidade
+            </a>
+            .
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col-reverse gap-3 sm:flex-row">
           <button
-            onClick={decline}
-            className="text-ivory/60 hover:text-ivory font-sans text-sm transition-colors"
+            type="button"
+            onClick={() => choose("declined")}
+            className="border-ivory/30 text-ivory/85 hover:border-ivory hover:text-ivory rounded border px-5 py-3 font-sans text-sm transition-colors"
           >
             Recusar
           </button>
           <button
-            onClick={accept}
-            className="bg-gold hover:bg-gold-soft text-navy rounded px-4 py-2 font-sans text-sm transition-colors"
+            type="button"
+            onClick={() => choose("accepted")}
+            autoFocus
+            className="bg-gold hover:bg-gold-soft text-navy rounded px-6 py-3 font-sans text-sm font-semibold transition-colors"
           >
-            Aceitar cookies
+            Aceitar e continuar
           </button>
         </div>
       </div>
